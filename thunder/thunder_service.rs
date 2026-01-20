@@ -102,7 +102,7 @@ impl ThunderServiceImpl {
         }
 
         if let (Some(oldest), Some(newest)) = (time_since_oldest, time_since_most_recent) {
-            let time_range = oldest - newest;
+            let time_range = newest - oldest;
             GET_IN_NETWORK_POSTS_FOUND_TIME_RANGE_SECONDS
                 .with_label_values(&[stage])
                 .observe(time_range as f64);
